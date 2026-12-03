@@ -6252,35 +6252,6 @@
           "type": "number",
           "format": "float"
         },
-        "nBatch": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "nGpuLayers": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "useMlock": {
-          "type": "boolean"
-        },
-        "flashAttention": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "nThreads": {
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
         "chatTemplate": {
           "$ref": "#/$defs/LocalInferenceChatTemplate",
           "default": {
@@ -6307,7 +6278,6 @@
         "repeatLastN",
         "frequencyPenalty",
         "presencePenalty",
-        "useMlock",
         "enableThinking",
         "visionCapable",
         "imageTokenEstimate",
@@ -6409,22 +6379,6 @@
           },
           "required": [
             "type"
-          ]
-        },
-        {
-          "type": "object",
-          "properties": {
-            "type": {
-              "type": "string",
-              "const": "builtin"
-            },
-            "name": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "name"
           ]
         },
         {
@@ -6895,28 +6849,6 @@
       ],
       "x-side": "agent",
       "x-method": "_goose/unstable/local-inference/huggingface/repo/variants"
-    },
-    "LocalInferenceBuiltinChatTemplatesListRequest_unstable": {
-      "type": "object",
-      "description": "List built-in chat templates for local inference.",
-      "x-side": "agent",
-      "x-method": "_goose/unstable/local-inference/chat-templates/builtin/list"
-    },
-    "LocalInferenceBuiltinChatTemplatesListResponse_unstable": {
-      "type": "object",
-      "properties": {
-        "templates": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "templates"
-      ],
-      "x-side": "agent",
-      "x-method": "_goose/unstable/local-inference/chat-templates/builtin/list"
     },
     "GooseSessionNotification_unstable": {
       "type": "object",
@@ -8302,15 +8234,6 @@
                   ],
                   "description": "Params for _goose/unstable/local-inference/huggingface/repo/variants",
                   "title": "LocalInferenceHuggingFaceRepoVariantsRequest_unstable"
-                },
-                {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/LocalInferenceBuiltinChatTemplatesListRequest_unstable"
-                    }
-                  ],
-                  "description": "Params for _goose/unstable/local-inference/chat-templates/builtin/list",
-                  "title": "LocalInferenceBuiltinChatTemplatesListRequest_unstable"
                 }
               ]
             },
@@ -8957,14 +8880,6 @@
                         }
                       ],
                       "title": "LocalInferenceHuggingFaceRepoVariantsResponse_unstable"
-                    },
-                    {
-                      "allOf": [
-                        {
-                          "$ref": "#/$defs/LocalInferenceBuiltinChatTemplatesListResponse_unstable"
-                        }
-                      ],
-                      "title": "LocalInferenceBuiltinChatTemplatesListResponse_unstable"
                     }
                   ]
                 },
